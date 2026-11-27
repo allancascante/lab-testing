@@ -98,6 +98,16 @@ En `test/estudiante.test.js` (Parte B) escriban pruebas con **valores exactos ca
 
 Meta: llegar a 85 % o más.
 
+Tres ejemplos exactos implementados en `test/estudiante.test.js` seleccionan estos mutantes sobrevivientes del reporte inicial:
+
+| Mutante | Error que representa | Caso y total esperado |
+|---|---|---|
+| 16: `>=` cambia a `>` en el umbral | No aplica descuento al subtotal exacto de 100000 | Cliente normal, subtotal 100000: 101700 |
+| 20: condición del cupón cambia a `false` | Ignora el cupón PROMO10 | Cliente normal, subtotal 50000 con cupón: 50850 |
+| 24: condición del tope cambia a `false` | Permite acumular descuentos por encima de 20 % | Cliente frecuente, subtotal 200000 con cupón: 180800 |
+
+Los resultados incluyen IVA y usan valores calculados a mano. Ejecute `npm run mutation` para comprobar su eliminación.
+
 ## Fase C. Propiedades (20 min)
 
 En la Parte C escriban propiedades con fast-check. Requisitos:
@@ -107,6 +117,16 @@ En la Parte C escriban propiedades con fast-check. Requisitos:
 - Un generador que incluya valores **alrededor del umbral de 100000**.
 
 Meta: superar 93 %. Vuelvan a ejecutar `npm run mutation` después de cada propiedad.
+
+La Parte C de `test/estudiante.test.js` implementa las cinco propiedades de la plantilla:
+
+- Total entero entre cero y el precio sin descuento, redondeado con IVA.
+- Total no inferior al precio con el descuento máximo de 20 %, redondeado con IVA.
+- Agregar PROMO10 nunca aumenta el total.
+- Sin cupón y desde 20 colones, el cliente frecuente paga estrictamente menos. Este rango evita empates por redondeo; omitir el cupón evita empates por el tope.
+- Subtotales negativos siempre lanzan `RangeError`.
+
+El generador incluye 0, 99999, 100000 y 100001, además de enteros hasta 5000000. Los casos de borde también se fijan con `examples` para no depender del azar.
 
 ## Fase D. Revisión en clase (10 min)
 
